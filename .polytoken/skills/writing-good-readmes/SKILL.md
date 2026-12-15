@@ -5,7 +5,7 @@ description: "Use when creating, rewriting, or updating a project README, includ
 # Writing good READMEs
 
 Delegate all README writing and revisions to a `general-purpose` subagent
-with `model_override: "@mg:review"`. The parent gathers evidence,
+with `model_override: "codex/gpt-6.2-astra(low)"`. The parent gathers evidence,
 reviews the result, and requests corrections. The parent does not write
 replacement README prose.
 
@@ -40,7 +40,7 @@ If no end-user installation exists, state this in the user section and link to d
 Call `subagent` with these arguments:
 
 - `subagent_type`: `general-purpose`
-- `model_override`: `@mg:review`
+- `model_override`: `codex/gpt-6-astra(low)`
 - `name`: `readme-writer`
 - `cwd`: the project directory
 

@@ -15,6 +15,7 @@ description: ALWAYS use this skill when writing or refactoring code. Includes co
 - `howto-code-in-typescript` - TypeScript code
 - `howto-code-in-rust` - Rust code
 - `howto-code-in-python` - Python code
+- `howto-code-in-sas94` - SAS 9.4 code
 - `howto-develop-with-postgres` - PostgreSQL database code
 - `programming-in-react` - React frontend code
 - `writing-good-tests` - Writing or reviewing tests

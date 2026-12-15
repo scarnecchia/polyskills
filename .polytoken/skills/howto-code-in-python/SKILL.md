@@ -124,7 +124,7 @@ log.info("conversion complete", extra={
 
 ## Testing
 
-Follow ed3d-house-style:writing-good-tests and ed3d-house-style:property-based-testing. Python-specific rules:
+Follow `writing-good-tests` and `property-based-testing`. Python-specific rules:
 
 - Unit tests exercise the core with fabricated data -- no files, no mocking, no setup. **If your test needs more setup than assertion, the function under test is doing too much.**
 - Integration tests exercise the shell (real files, real wiring). Mark them so unit tests run alone for fast feedback:

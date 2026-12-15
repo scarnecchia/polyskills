@@ -1,5 +1,5 @@
 ---
-name: howto-code-in-sas94
+name: sas94
 description: Use when user references a .sas file, SAS 9.4 code, DATA step constructs (MERGE/BY, first./last., retain, arrays, hash objects), PROC SQL, SAS macros (%macro, %sysfunc, quoting, symput/symget), base or stat procs (FREQ/MEANS/LOGISTIC/GLM/MIXED/GENMOD/SURVEY*/LIFETEST), ODS RTF/EXCEL/PDF, or PROC FORMAT. Not for R, Python, Stata, SPSS, generic SQL, Procfile, or git merges.
 disable-model-invocation: false
 tags: [sas-core, sas]

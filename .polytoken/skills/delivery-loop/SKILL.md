@@ -43,7 +43,7 @@ Open the PR via @skill:create-pr (`gh` on GitHub, `atgc` on Tangled; drafts on G
 
 ## 6. Review loop (bounded at 3 rounds)
 
-Run reviews via @skill:code-review for a diff-range review using `@mg:review` (model override as needed). Each round:
+Run reviews via @skill:code-review for a diff-range review using `mg:review` (model override as needed). Each round:
 
 1. Collect findings.
 2. Using the `housekeeping` skill, any low or nit findings should be filed as bugs
@@ -65,7 +65,7 @@ Instruct each subagent to load `ste-writing` before writing.
    Have it update or create project context files affected by the changes.
 3. **README.** Follow @skill:writing-good-readmes to dispatch a
    `general-purpose` subagent with
-   `model_override: "@mg:review"`.
+   `model_override: "codex/gpt-6-astra(low)"`.
    Instruct it to load `writing-for-a-technical-audience` and `ste-writing`
    before writing. Have it create or update `README.md` using the skill's
    required structure: title, short description, beginner setup, and

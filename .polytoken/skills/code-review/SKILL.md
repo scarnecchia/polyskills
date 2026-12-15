@@ -2,7 +2,7 @@
 name: code-review
 description: Review a pull request (or the current branch) with TWO parallel reviewer subagents — a standard reviewer and an adversarial reviewer. Merge their findings only after both return; deliver an in-chat summary always and post to the PR only with consent. When reviewing your own branch, iterate on the feedback and re-invoke until no findings remain.
 polytoken: 
-  tags: [productivity]
+  tags: [engineering]
 ---
 
 # Code Review
@@ -14,7 +14,7 @@ This is the reviewer counterpart to `create-pr` (opens the PR). Here, two of Pol
 > **Subagents + model — non-negotiable.**
 > - The review reasoning runs **inside subagents, never in the main agent.** Dispatch **exactly two** `general-purpose` subagents in a **single assistant turn** so they run in parallel.
 > - Each subagent using a model from `@mg:review`: The skill's standing requirement *is* the explicit operator request that authorizes this `model_override`.
-> - One is the **standard reviewer**, one is the **adversarial reviewer**.
+> - One is the **standard reviewer**, one is the **adversarial reviewer**. Use a different model for each.
 > - The main agent only orchestrates: gather context → dispatch the two → wait for both → merge → deliver → (authoring mode) fix + re-invoke.
 
 ## Modes — decide this first
@@ -130,7 +130,7 @@ Also call out **what's good**.
 
 - **External mode:** stop after step 5. Never edit someone else's code; never loop.
 - **Authoring mode:** if the merged review has findings, fix them:
-  1. Dispatch a `general-purpose` subagent using `@mg:workhorse` and fix the **root causes** — no workarounds, no disabling/skipping tests, no `--no-verify`. Then:
+  1. Dispatch a `general-purpose` subagent using `mg:polytoken:execute_facet` and fix the **root causes** — no workarounds, no disabling/skipping tests, no `--no-verify`. Then:
     1. Add or adjust a test that **would have failed before** the fix, pinning the contract.
     2. Run the relevant test suite + lint; fix any breakage before continuing.
   3. **Re-invoke this skill from step 2** — a fresh two-reviewer pass on the updated code.
